@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philippe Vaudan – Pair praticien en addictions, Lausanne</title>
+<meta name="description" content="Faire le point sur une consommation, la vôtre ou celle d'un proche. Pair praticien en addictions à Lausanne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8f8;
+    --ink: #1f2a30;
+    --muted: #55646b;
+    --line: #d9dfe0;
+    --accent: #2f5d62;
+    --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161c1f;
+      --ink: #e6ecee;
+      --muted: #9aa9af;
+      --line: #2c373b;
+      --accent: #7fb5ba;
+      --accent-ink: #10181a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161c1f;
+    --ink: #e6ecee;
+    --muted: #9aa9af;
+    --line: #2c373b;
+    --accent: #7fb5ba;
+    --accent-ink: #10181a;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .bar {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .brand small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .burger {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .burger span {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+  }
+  nav {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  nav[hidden] { display: none; }
+  nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 0.6rem 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  nav button[aria-current="page"] {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  main {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 3rem;
+  }
+  .js .view[hidden] { display: none; }
+
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.875rem, 5.5vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  p { margin: 0 0 0.9rem; }
+  .lead { margin-bottom: 2.5rem; }
+  section {
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+  }
+  section p:last-child { margin-bottom: 0; }
+  .note { color: var(--muted); font-size: 1rem; }
+  a, .linklike {
+    color: var(--accent);
+  }
+  .linklike {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  footer {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  footer div { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  @media (max-width: 480px) {
+    main { padding-top: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button class="brand" type="button" data-go="accueil">Philippe Vaudan<small>Pair praticien en addictions</small></button>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<nav id="menu" aria-label="Menu principal" hidden>
+  <ul>
+    <li><button type="button" data-go="accueil">Accueil</button></li>
+    <li><button type="button" data-go="rencontres">Comment se rencontrer ?</button></li>
+    <li><button type="button" data-go="tarifs">Tarifs</button></li>
+    <li><button type="button" data-go="entreprises">Formation en entreprise</button></li>
+    <li><button type="button" data-go="qui-suis-je">Qui suis-je</button></li>
+    <li><button type="button" data-go="contact">Contact</button></li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="view" id="accueil">
+    <h1>Faire le point sur une consommation, la vôtre ou celle d’un proche.</h1>
+    <p class="lead">Je vous reçois sans jugement pour un premier échange. Ensemble, nous regardons où vous en êtes, puis je vous aide à trouver le soutien qui correspond à votre situation.</p>
+
+    <section>
+      <h2>Vous vous interrogez sur votre consommation</h2>
+      <p>La première séance sert à faire le point : ce que vous consommez, comment, et ce que cela change pour vous. À la fin, je vous oriente selon votre situation. Cela peut être un service d’urgence si la situation est préoccupante, un centre spécialisé, une association, un groupe de parole ou un thérapeute.</p>
+      <p>Si vous le souhaitez, un accompagnement par un pair peut se poursuivre ensuite.</p>
+    </section>
+
+    <section>
+      <h2>Vous vous inquiétez pour un proche</h2>
+      <p>Vous vous posez des questions sur la consommation d’une personne de votre entourage ? Je vous propose un espace pour en parler, comprendre la situation et savoir où trouver du soutien, pour elle comme pour vous.</p>
+      <p>Si votre proche est déjà suivi par un thérapeute, un accompagnement par un pair peut aussi venir en complément.</p>
+    </section>
+
+    <section>
+      <h2>Vous êtes professionnel·le de la santé</h2>
+      <p>Vous souhaitez l’avis d’un pair sur une situation ou sur votre pratique ? Ou mettre en place un accompagnement par un pair pour l’un de vos patients, en complément de votre suivi ? Prenons le temps d’en discuter.</p>
+    </section>
+
+    <section>
+      <h2>Vous représentez une entreprise</h2>
+      <p>Je peux venir sensibiliser vos équipes RH à la consommation que peuvent avoir des collaborateurs, et à la manière d’aborder la situation. <button class="linklike" type="button" data-go="entreprises">En savoir plus</button></p>
+    </section>
+
+    <section>
+      <h2>Ce que je ne fais pas</h2>
+      <p>Je ne suis ni médecin ni thérapeute. Une addiction ne se soigne pas en quelques séances : mon rôle est de faire le point avec vous et de vous orienter vers les bonnes personnes.</p>
+      <p class="note">En cas d’urgence vitale, appelez le 144.</p>
+    </section>
+  </div>
+
+  <div class="view" id="rencontres" hidden>
+    <h1>Comment se rencontrer ?</h1>
+    <p class="lead">Chacun est à l’aise dans un cadre différent. Vous choisissez ce qui vous convient.</p>
+
+    <section>
+      <h2>En personne</h2>
+      <p>Un rendez-vous en tête-à-tête, dans un lieu calme.</p>
+    </section>
+
+    <section>
+      <h2>Walk and Talk</h2>
+      <p>Marcher aide à se détendre et à y voir plus clair : c’est une très bonne façon de discuter, qui fonctionne bien. Nous nous retrouvons dehors et nous parlons en chemin.</p>
+    </section>
+
+    <section>
+      <h2>En visio</h2>
+      <p>Un entretien individuel par internet, depuis chez vous. C’est une façon simple de faire un premier pas si vous vous posez des questions, ou si vous habitez loin.</p>
+    </section>
+
+    <section>
+      <p><button class="button" type="button" data-go="contact">Prendre contact</button></p>
+    </section>
+  </div>
+
+  <div class="view" id="tarifs" hidden>
+    <h1>Tarifs</h1>
+    <p class="lead">Mon accompagnement est une activité professionnelle, et il doit rester accessible : l’argent ne doit pas empêcher de faire un premier pas.</p>
+
+    <section>
+      <h2>Premier contact</h2>
+      <p>Un premier contact par e-mail ou par téléphone est gratuit et sans engagement. Il sert à voir ensemble ce dont vous avez besoin et si je peux vous aider.</p>
+    </section>
+
+    <section>
+      <h2>Séances</h2>
+      <p>La séance de bilan et les séances suivantes sont payantes. Le tarif vous est annoncé avant tout rendez-vous.</p>
+    </section>
+
+    <section>
+      <h2>Si vos moyens sont limités</h2>
+      <p>Dites-le-moi dès le premier contact : nous trouverons une solution adaptée à votre situation, gratuite si nécessaire.</p>
+    </section>
+
+    <section>
+      <h2>Formation en entreprise</h2>
+      <p>Sur devis, en fonction de votre besoin.</p>
+    </section>
+
+    <section>
+      <p><button class="button" type="button" data-go="contact">Prendre contact</button></p>
+    </section>
+  </div>
+
+  <div class="view" id="entreprises" hidden>
+    <h1>Formation en entreprise</h1>
+    <p class="lead">Une consommation problématique chez un collaborateur est une situation difficile à aborder pour une équipe RH. Je propose une sensibilisation pour s’y préparer.</p>
+
+    <section>
+      <h2>Ce que nous abordons</h2>
+      <p>Comment reconnaître qu’un collaborateur pourrait avoir un problème de consommation, comment ouvrir la conversation avec lui, et vers quelles ressources l’orienter.</p>
+    </section>
+
+    <section>
+      <h2>Comment ça se passe</h2>
+      <p>Je viens dans votre entreprise, auprès de vos équipes RH et de vos cadres. Le contenu et la durée s’adaptent à votre situation, et le prix est fixé sur devis.</p>
+    </section>
+
+    <section>
+      <p><button class="button" type="button" data-go="contact">Discuter de votre besoin</button></p>
+    </section>
+  </div>
+
+  <div class="view" id="qui-suis-je" hidden>
+    <h1>Qui suis-je</h1>
+
+    <section>
+      <p>Je m’appelle Philippe Vaudan. Je suis technicien audiovisuel et formateur d’adultes, et je me forme comme pair praticien en santé mentale à la HETSL. J’interviens aussi en formation au Recovery College du GREA.</p>
+    </section>
+
+    <section>
+      <h2>Mon parcours</h2>
+      <p>J’ai connu des problèmes de consommation tout au long de ma vie, avec des périodes plus difficiles que d’autres. Ils ont eu des conséquences dans tous les domaines, y compris professionnel.</p>
+      <p>J’ai été suivi par des structures professionnelles spécialisées en addictions et j’ai passé un an dans un foyer. Ensuite, j’ai repris mon activité de technicien audiovisuel, suivi la formation de formateur d’adultes (FSEA), puis la formation de pair praticien en santé mentale à la HETSL et à la Coraasp.</p>
+      <p>Je suis donc bien placé pour en parler.</p>
+    </section>
+  </div>
+
+  <div class="view" id="contact" hidden>
+    <h1>Contact</h1>
+    <p class="lead">Écrivez-moi ou appelez-moi : le premier contact est gratuit et sans engagement. Nous pourrons ensuite convenir d’un rendez-vous, en personne, en Walk and Talk ou en visio.</p>
+
+    <section>
+      <p><a class="button" href="mailto:votre-adresse@exemple.ch">votre-adresse@exemple.ch</a></p>
+      <p>Téléphone : 07X XXX XX XX</p>
+      <p class="note">Lausanne, Suisse</p>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div>Philippe Vaudan, pair praticien en addictions, en formation à la HETSL. Lausanne, Suisse.</div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  var views = ['accueil', 'rencontres', 'tarifs', 'entreprises', 'qui-suis-je', 'contact'];
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function show(id) {
+    if (views.indexOf(id) === -1) id = 'accueil';
+    views.forEach(function (v) {
+      document.getElementById(v).hidden = (v !== id);
+    });
+    var items = menu.querySelectorAll('button[data-go]');
+    Array.prototype.forEach.call(items, function (b) {
+      if (b.getAttribute('data-go') === id) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    setMenu(false);
+    window.scrollTo(0, 0);
+  }
+
+  burger.addEventListener('click', function () {
+    setMenu(menu.hidden);
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (el) show(el.getAttribute('data-go'));
+  });
+
+  show('accueil');
+</script>
+</body>
+</html>
