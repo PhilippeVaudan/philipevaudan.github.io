@@ -126,12 +126,20 @@
 
   /* Bandeau d'accueil */
   .hero {
+    position: relative; overflow: hidden;
     background-color: var(--petrol);
-    background-image: linear-gradient(90deg, rgba(12,32,60,.72) 0%, rgba(12,32,60,.42) 45%, rgba(12,32,60,.05) 75%), url("fond.jpg");
-    background-size: cover; background-position: 55% 60%;
     color: #fff; padding: 6rem 0 7rem; min-height: 26rem;
   }
-  .hero h1 { text-shadow: 0 2px 18px rgba(5,18,38,.35); }
+  .hero > .wrap { position: relative; z-index: 2; }
+  /* Diaporama : les photos sont dans le dossier « diaporama » */
+  .slides, .slide, .voile { position: absolute; inset: 0; }
+  .slide { background-size: cover; background-position: 50% 50%; opacity: 0; transition: opacity 1.8s ease; }
+  .slide.on { opacity: 1; }
+  .voile { z-index: 1; transition: background-color 1.8s ease;
+    background-image: linear-gradient(90deg, rgba(12,32,60,.55) 0%, rgba(12,32,60,.25) 45%, rgba(12,32,60,0) 72%); }
+  .hero.clair .voile { background-color: rgba(12,32,60,.32); }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  .hero h1 { text-shadow: 0 2px 4px rgba(5,18,38,.35), 0 2px 22px rgba(5,18,38,.55); }
   .hero h1 {
     margin: 0;
     max-width: 19em;
@@ -204,7 +212,7 @@
   }
   .btn-light { background: var(--orange); color: #fff; }
   .btn-light:hover { background: var(--orange-deep); }
-  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.65); }
+  .btn-ghost { background: rgba(12, 32, 60, 0.35); color: #fff; border-color: rgba(255, 255, 255, 0.75); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .btn-primary { background: var(--orange); color: #fff; }
   .btn-primary:hover { background: var(--orange-deep); }
   .linklike {
@@ -237,6 +245,7 @@
   button.tile:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
   @media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
 
+
   /* Pied de page */
   .foot { background: var(--petrol-deep); color: #f0dcc8; padding: 2rem 0; font-size: 0.9375rem; }
 
@@ -244,7 +253,16 @@
     .cards.two, .cards.three { grid-template-columns: 1fr; }
     .about { grid-template-columns: 1fr; gap: 1.75rem; }
     .portrait { max-width: 15rem; }
-    .hero { padding: 4rem 0 4.5rem; min-height: 22rem; background-image: linear-gradient(180deg, rgba(12,32,60,.70) 0%, rgba(12,32,60,.35) 55%, rgba(12,32,60,.05) 100%), url("fond.jpg"); background-position: 30% 60%; }
+    .hero { padding: 4rem 0 4.5rem; min-height: 22rem; }
+    .voile { background-image: linear-gradient(180deg, rgba(12,32,60,.50) 0%, rgba(12,32,60,.22) 55%, rgba(12,32,60,0) 100%); }
+    .slide[data-nom="phare"] { background-position: 47% 50%; }
+    .slide[data-nom="louvie"] { background-position: 21% 50%; }
+    .slide[data-nom="grisons"] { background-position: 52% 50%; }
+    .slide[data-nom="contre-jour"] { background-position: 40% 50%; }
+    .slide[data-nom="chenevaires"] { background-position: 53% 50%; }
+    .slide[data-nom="menton"] { background-position: 88% 50%; }
+    .slide[data-nom="norvege"] { background-position: 56% 50%; }
+    .slide[data-nom="ile-de-peilz"] { background-position: 54% 50%; }
     .pagehead { padding: 2.25rem 0 2rem; }
     .content { padding-top: 2rem; padding-bottom: 3rem; }
     .wrap { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
@@ -282,6 +300,17 @@
 
   <div class="view" id="accueil">
     <div class="hero">
+      <div class="slides" aria-hidden="true">
+        <div class="slide on" data-nom="phare" data-src="diaporama/phare.jpg" style="background-image:url('diaporama/phare.jpg')"></div>
+        <div class="slide" data-nom="louvie" data-src="diaporama/louvie.jpg"></div>
+        <div class="slide" data-nom="grisons" data-src="diaporama/grisons.jpg"></div>
+        <div class="slide" data-nom="contre-jour" data-src="diaporama/contre-jour.jpg"></div>
+        <div class="slide" data-nom="chenevaires" data-src="diaporama/chenevaires.jpg" data-clair></div>
+        <div class="slide" data-nom="menton" data-src="diaporama/menton.jpg"></div>
+        <div class="slide" data-nom="norvege" data-src="diaporama/norvege.jpg"></div>
+        <div class="slide" data-nom="ile-de-peilz" data-src="diaporama/ile-de-peilz.jpg" data-clair></div>
+      </div>
+      <div class="voile" aria-hidden="true"></div>
       <div class="wrap">
         <h1>Un espace pour parler, à votre rythme.</h1>
         <div class="actions">
@@ -499,6 +528,35 @@
   });
 
   show('accueil');
+
+  // Diaporama du bandeau d'accueil
+  (function () {
+    var hero = document.querySelector('#accueil .hero');
+    if (!hero) return;
+    var slides = hero.querySelectorAll('.slide');
+    if (slides.length < 2) return;
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduit) return;
+    var i = 0;
+    function charger(el, fait) {
+      if (el.style.backgroundImage) { fait(); return; }
+      var img = new Image();
+      img.onload = function () { el.style.backgroundImage = "url('" + el.getAttribute('data-src') + "')"; fait(); };
+      img.onerror = fait;
+      img.src = el.getAttribute('data-src');
+    }
+    function suivante() {
+      if (document.hidden || document.getElementById('accueil').hidden) return;
+      var n = (i + 1) % slides.length, el = slides[n];
+      charger(el, function () {
+        slides[i].classList.remove('on');
+        el.classList.add('on');
+        hero.classList.toggle('clair', el.hasAttribute('data-clair'));
+        i = n;
+      });
+    }
+    setInterval(suivante, 7000);
+  })();
 </script>
 </body>
 </html>
