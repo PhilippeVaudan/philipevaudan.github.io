@@ -254,6 +254,10 @@
     .about { grid-template-columns: 1fr; gap: 1.75rem; }
     .portrait { max-width: 15rem; }
     .hero { padding: 4rem 0 4.5rem; min-height: 22rem; }
+    .hero h1 { font-size: 1.85rem; line-height: 1.2; text-wrap: balance; }
+    .br-large { display: none; }
+    .hero .actions { flex-direction: column; align-items: stretch; max-width: 15.5rem; }
+    .hero .actions .btn { text-align: center; }
     .voile { background-image: linear-gradient(180deg, rgba(12,32,60,.50) 0%, rgba(12,32,60,.22) 55%, rgba(12,32,60,0) 100%); }
     .slide[data-nom="phare"] { background-position: 47% 50%; }
     .slide[data-nom="louvie"] { background-position: 21% 50%; }
@@ -312,7 +316,7 @@
       </div>
       <div class="voile" aria-hidden="true"></div>
       <div class="wrap">
-        <h1>Accompagner, former, sensibiliser&nbsp;:<br> avec le regard d’un pair.</h1>
+        <h1>Accompagner, former, sensibiliser,<br class="br-large"> avec le regard d’un pair.</h1>
         <div class="actions">
           <button class="btn btn-ghost" type="button" data-go="rencontres">Comment se rencontrer ?</button>
           <button class="btn btn-light" type="button" data-go="contact">Prendre contact</button>
