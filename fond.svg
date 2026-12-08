@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a6ea6"/>
+      <stop offset="0.55" stop-color="#8fb5d9"/>
+      <stop offset="1" stop-color="#ffc27a"/>
+    </linearGradient>
+    <radialGradient id="soleil" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff0d8" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffc07a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc07a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d9fc4"/>
+      <stop offset="1" stop-color="#98b3cf"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f5888"/>
+      <stop offset="1" stop-color="#3a6492"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#204a74"/>
+      <stop offset="1" stop-color="#1a4068"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#143456"/>
+      <stop offset="1" stop-color="#0d2744"/>
+    </linearGradient>
+    <linearGradient id="chemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd09a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffa452"/>
+    </linearGradient>
+    <linearGradient id="brume" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd4a3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffd4a3" stop-opacity="0.45"/>
+    </linearGradient>
+    <g id="sapin">
+      <path d="M0 -60 L16 -18 L8 -18 L22 14 L-22 14 L-8 -18 L-16 -18 Z" fill="#0a2038"/>
+      <rect x="-2.5" y="14" width="5" height="9" fill="#081a2e"/>
+    </g>
+  </defs>
+
+  <!-- ciel -->
+  <rect width="1600" height="720" fill="url(#ciel)"/>
+  <circle cx="1120" cy="300" r="230" fill="url(#soleil)"/>
+  <circle cx="1120" cy="300" r="46" fill="#ffe7c2" opacity="0.9"/>
+
+  <!-- montagnes lointaines -->
+  <path d="M0 400 L120 340 L210 372 L330 286 L430 350 L540 300 L640 360 L760 270 L880 342 L990 300 L1100 356 L1230 280 L1350 345 L1470 300 L1600 350 L1600 720 L0 720 Z" fill="url(#m1)"/>
+  <path d="M330 286 L360 306 L345 304 L330 296 L312 302 Z M760 270 L792 292 L776 290 L760 282 L744 290 Z M1230 280 L1262 302 L1246 299 L1230 291 L1214 299 Z" fill="#f6d2a8" opacity="0.7"/>
+  <rect y="330" width="1600" height="120" fill="url(#brume)"/>
+
+  <!-- montagnes moyennes -->
+  <path d="M0 450 C140 400 260 420 380 395 C520 366 620 430 760 410 C900 390 1000 350 1150 380 C1290 408 1420 386 1600 410 L1600 720 L0 720 Z" fill="url(#m2)"/>
+
+  <!-- collines -->
+  <path d="M0 520 C180 470 330 500 480 478 C640 455 760 500 900 490 C1060 478 1180 440 1340 462 C1460 478 1540 470 1600 466 L1600 720 L0 720 Z" fill="url(#c1)"/>
+
+  <!-- premier plan -->
+  <path d="M0 600 C220 560 420 580 620 566 C820 552 960 590 1160 580 C1340 571 1480 548 1600 556 L1600 720 L0 720 Z" fill="url(#c2)"/>
+
+  <!-- chemin qui serpente vers l'horizon -->
+  <path d="M760 720 C820 690 980 676 960 640 C940 606 760 610 790 580 C815 556 930 550 900 525 C880 508 840 504 852 492
+           L860 492 C874 504 918 510 938 526 C972 553 850 560 826 582 C800 606 990 606 1012 642 C1036 682 900 700 960 720 Z"
+        fill="url(#chemin)"/>
+  <path d="M852 492 C840 484 846 476 862 470 L866 470 C856 478 858 486 860 492 Z" fill="#ffd09a" opacity="0.6"/>
+
+  <!-- arbres -->
+  <use href="#sapin" transform="translate(300 590) scale(1.4)"/>
+  <use href="#sapin" transform="translate(345 600) scale(1.05)"/>
+  <use href="#sapin" transform="translate(1250 585) scale(1.5)"/>
+  <use href="#sapin" transform="translate(1305 596) scale(1.1)"/>
+  <use href="#sapin" transform="translate(1200 600) scale(0.9)"/>
+  <use href="#sapin" transform="translate(600 520) scale(0.6)" opacity="0.8"/>
+  <use href="#sapin" transform="translate(630 524) scale(0.5)" opacity="0.8"/>
+  <use href="#sapin" transform="translate(1060 498) scale(0.5)" opacity="0.75"/>
+</svg>
